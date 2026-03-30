@@ -24,4 +24,8 @@ test('add todo', () => {
 
     const table = screen.getByRole('table');
     expect(table).toHaveTextContent('Go to coffee');
+
+    const clearbutton = screen.getByText('Clear');
+    fireEvent.click(clearbutton);
+    expect(table).not.toHaveTextContent(/.+/); //regex /.+/ = "any kind of text"
 })

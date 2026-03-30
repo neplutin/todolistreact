@@ -14,6 +14,10 @@ function App() {
     setTodo({ description: '', date: '', status: '' });
   }
 
+  const clearTodo = () => {
+    setTodos(['']);
+  }
+
   return (
     <>
       <h3>My Todolist</h3>
@@ -33,6 +37,7 @@ function App() {
         value={todo.status}
         onChange={inputChanged} />
       <button onClick={addTodo}>Add</button>
+      <button onClick={clearTodo}>Clear</button>
       <table>
         <tbody>
           {
